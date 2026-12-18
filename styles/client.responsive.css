@@ -1,0 +1,199 @@
+@media screen and (max-width: 1439.99px) {
+  .container {
+    max-width: 76.852%;
+  }
+}
+
+@media screen and (max-width: 1279.99px) {
+  .container {
+    max-width: 87.576%;
+  }
+}
+
+@media screen and (max-width: 1023.99px) {
+  .container {
+    max-width: 92.235%;
+  }
+
+  h1 {
+    font-size: 3.5rem;
+    line-height: 4.5rem;
+  }
+
+  h2 {
+    font-size: 2.75rem;
+    line-height: 3.5rem;
+  }
+
+  p {
+    font-size: 1.2rem;
+    line-height: 1.75rem;
+  }
+
+  /* CONTACT & TOUR DETAILS / BOOKING (TABLET) */
+  #contact .col-a-third,
+  #tour-detail .col-a-third,
+  #booking .col-a-third {
+    flex: 0.45;
+  }
+
+  #tour-detail .tour-detail-image {
+    max-height: 22rem;
+  }
+}
+
+@media screen and (max-width: 767.99px) {
+  main {
+    background-size: 50%;
+  }
+
+  header nav .nav {
+    display: none !important;
+  }
+
+  #navMenu {
+    padding: 0.5rem 0;
+    height: 4rem;
+
+    display: flex !important;
+  }
+
+  #mobileNav {
+    display: flex !important;
+  }
+
+  .container {
+    max-width: 92.235%;
+  }
+
+  h1 {
+    font-size: 3rem;
+    line-height: 4rem;
+  }
+
+  h2 {
+    font-size: 2.5rem;
+    line-height: 3.5rem;
+  }
+
+  p {
+    font-size: 1rem;
+    line-height: 1.5rem;
+  }
+
+  /* FORMS */
+  .form-group {
+    margin-bottom: 1rem;
+  }
+
+  /* CONTAINER LAYOUTS */
+  .row {
+    flex-direction: column;
+  }
+
+  /* PRODUCT SECTION */
+  #product-row {
+    display: flex;
+    flex-direction: column !important;
+  }
+
+  /* ABOUT SECTION */
+  #about-row {
+    flex-direction: column;
+  }
+
+  .overlay {
+    height: inherit !important;
+    flex: 1;
+  }
+
+  #testimonial .col .overlay p {
+    max-width: 100%;
+  }
+
+  /* ARTICLE PAGE */
+  /* FEATURED ARTICLE SECTION */
+  .article-container-1 {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    grid-template-rows: repeat(6, 1fr);
+    grid-column-gap: 24px;
+    grid-row-gap: 24px;
+  }
+
+  .article-main {
+    grid-area: 1 / 1 / 3 / 3;
+  }
+
+  .article-main .overlay {
+    min-height: 100%;
+    justify-content: start;
+  }
+
+  .article-2 {
+    grid-area: 3 / 1 / 5 / 3;
+  }
+
+  .article-3 {
+    grid-area: 5 / 1 / 7 / 3;
+  }
+
+  #articles .col-a-third {
+    order: 0;
+  }
+
+  #articles .col {
+    order: 1;
+  }
+
+  /* ARTICLE DETAILS PAGE */
+  #article-head h1 {
+    font-size: 3rem;
+    line-height: 4rem;
+    margin-bottom: 2rem;
+  }
+
+  /* CONTACT PAGE */
+  #contact .col-a-third {
+    width: 100%;
+    margin-top: 1rem;
+  }
+
+  #contact .contact-info-card {
+    padding: 1.25rem;
+  }
+
+  #contact .button-group {
+    flex-wrap: wrap;
+  }
+
+  /* TOUR DETAILS & BOOKING PAGE */
+  #tour-detail .tour-detail-image {
+    max-height: 16rem;
+  }
+
+  #tour-detail .col-a-third,
+  #booking .col-a-third {
+    width: 100%;
+    margin-top: 1rem;
+  }
+
+  #tour-detail .tour-booking-card,
+  #booking .booking-summary-card {
+    padding: 1.25rem;
+  }
+
+  #tour-detail .tour-itinerary-item {
+    padding: 1rem;
+  }
+
+  #tour-detail .button-group,
+  #booking .button-group {
+    flex-wrap: wrap;
+  }
+
+  #tour-detail .tour-total-price,
+  #booking .summary-total-price {
+    font-size: 1.25rem;
+  }
+}
