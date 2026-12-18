@@ -790,3 +790,49 @@ CONTACT SECTION
   flex-direction: column;
   gap: 0.25rem;
 }
+
+/*
+BOOKING SECTION
+*/
+#booking textarea.form-control {
+  resize: vertical;
+  min-height: 7rem;
+}
+
+#booking .booking-phone-group {
+  width: 100%;
+}
+
+#booking .booking-phone-group input.form-control {
+  width: 100%;
+}
+
+#booking .booking-summary-card {
+  background-color: var(--white);
+  box-shadow: var(--shadow-1);
+  border-radius: 0.5rem;
+  padding: 1.5rem;
+}
+
+#booking .summary-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+#booking .summary-divider {
+  border: none;
+  border-top: 1px solid var(--outline-2);
+}
+
+#booking .summary-total {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+#booking .summary-total-price {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--primary);
+}

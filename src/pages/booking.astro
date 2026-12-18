@@ -1,0 +1,34 @@
+---
+import BaseLayout from "../layouts/Layout.astro";
+import Navbar from "../components/Navbar.astro";
+import Breadcrumbs from "../components/Breadcrumbs.astro";
+import BookingForm from "../components/booking/BookingForm.astro";
+---
+
+<BaseLayout title="Pemesanan Paket Wisata - Muncak">
+  <header>
+    <Navbar />
+  </header>
+
+  <main class="main-with-breadcrumb">
+    <Breadcrumbs
+      items={[
+        { label: "Paket Wisata", href: "/tours" },
+        { label: "Pemesanan", href: "/booking" },
+      ]}
+    />
+
+    <div class="container">
+      <section id="booking">
+        <h2 class="mb-1">Form Pemesanan Paket</h2>
+
+        <p class="mb-2">
+          Lengkapi data pemesanan di bawah ini untuk menjadwalkan liburan kamu
+          ke Puncak bersama Muncak.
+        </p>
+
+        <BookingForm />
+      </section>
+    </div>
+  </main>
+</BaseLayout>

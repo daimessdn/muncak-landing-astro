@@ -1,0 +1,214 @@
+---
+import { packages } from "../../data/packages.js";
+---
+
+<div class="row">
+  <div class="col">
+    <form action="#" id="bookingForm">
+      <div class="form-group">
+        <label for="packageSelect">Pilih Paket Wisata</label>
+        <select class="form-control" name="package" id="packageSelect" required>
+          {packages.map((pkg) => (
+            <option
+              value={pkg.slug}
+              data-price={pkg.priceNumber}
+              data-duration={pkg.duration}
+            >
+              {pkg.title} ({pkg.priceAfter})
+            </option>
+          ))}
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="departureDate">Tanggal Keberangkatan</label>
+        <input
+          type="date"
+          class="form-control"
+          id="departureDate"
+          name="departureDate"
+          required
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="paxCount">Jumlah Peserta (Pax)</label>
+        <input
+          type="number"
+          class="form-control"
+          id="paxCount"
+          name="paxCount"
+          min="1"
+          value="2"
+          required
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="customerName">Nama Pemesan</label>
+        <input
+          type="text"
+          class="form-control"
+          id="customerName"
+          name="customerName"
+          placeholder="Masukkan nama lengkap pemesan"
+          required
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="customerEmail">Alamat Email</label>
+        <input
+          type="email"
+          class="form-control"
+          id="customerEmail"
+          name="customerEmail"
+          placeholder="contoh@email.com"
+          required
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="customerPhone">Nomor WhatsApp</label>
+        <div class="form-input-group booking-phone-group">
+          <span class="label-group-start">+62</span>
+          <input
+            type="tel"
+            class="form-control"
+            id="customerPhone"
+            name="customerPhone"
+            placeholder="81234567890"
+            required
+          />
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="notes">Catatan Tambahan (Opsional)</label>
+        <textarea
+          class="form-control"
+          id="notes"
+          name="notes"
+          rows="4"
+          placeholder="Contoh: titik jemput di Stasiun Bogor, kebutuhan kamar tambahan, dll."
+        ></textarea>
+      </div>
+
+      <div class="button-group">
+        <button type="submit" class="btn-primary">
+          Konfirmasi Pemesanan
+        </button>
+        <a href="/tours" class="btn-outline-primary">
+          Ubah Paket
+        </a>
+      </div>
+    </form>
+  </div>
+
+  <div class="col-a-third">
+    <div class="booking-summary-card">
+      <h3 class="mb-1">Ringkasan Pesanan</h3>
+
+      <div class="summary-item mb-1">
+        <p class="bold">Paket Dipilih</p>
+        <p id="summaryPackageName">{packages[0].title}</p>
+      </div>
+
+      <div class="summary-item mb-1">
+        <p class="bold">Durasi</p>
+        <p id="summaryDuration">{packages[0].duration}</p>
+      </div>
+
+      <div class="summary-item mb-1">
+        <p class="bold">Harga per Pax</p>
+        <p id="summaryUnitPrice">{packages[0].priceAfter}</p>
+      </div>
+
+      <div class="summary-item mb-1-half">
+        <p class="bold">Jumlah Peserta</p>
+        <p id="summaryPax">2 Pax</p>
+      </div>
+
+      <hr class="summary-divider mb-1" />
+
+      <div class="summary-total">
+        <p class="bold">Estimasi Total</p>
+        <p class="summary-total-price" id="summaryTotal">
+          Rp1.740.000
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  const params = new URLSearchParams(window.location.search);
+  const selectedSlug = params.get("package");
+
+  const packageSelect = document.getElementById(
+    "packageSelect",
+  ) as HTMLSelectElement | null;
+  const paxInput = document.getElementById(
+    "paxCount",
+  ) as HTMLInputElement | null;
+  const bookingForm = document.getElementById(
+    "bookingForm",
+  ) as HTMLFormElement | null;
+
+  const summaryPackageName = document.getElementById("summaryPackageName");
+  const summaryDuration = document.getElementById("summaryDuration");
+  const summaryUnitPrice = document.getElementById("summaryUnitPrice");
+  const summaryPax = document.getElementById("summaryPax");
+  const summaryTotal = document.getElementById("summaryTotal");
+
+  const formatRupiah = (amount: number) =>
+    new Intl.NumberFormat("id-ID", {
+      style: "currency",
+      currency: "IDR",
+      maximumFractionDigits: 0,
+    }).format(amount);
+
+  const updateSummary = () => {
+    if (!packageSelect || !paxInput) return;
+
+    const selectedOption = packageSelect.options[packageSelect.selectedIndex];
+    const unitPrice = Number(selectedOption.dataset.price || 0);
+    const duration = selectedOption.dataset.duration || "-";
+    const pax = Math.max(1, Number(paxInput.value || 1));
+    const titleOnly = selectedOption.text.split(" (")[0];
+
+    if (summaryPackageName) summaryPackageName.textContent = titleOnly;
+    if (summaryDuration) summaryDuration.textContent = duration;
+    if (summaryUnitPrice)
+      summaryUnitPrice.textContent = `${formatRupiah(unitPrice)}/pax`;
+    if (summaryPax) summaryPax.textContent = `${pax} Pax`;
+    if (summaryTotal) summaryTotal.textContent = formatRupiah(unitPrice * pax);
+  };
+
+  if (packageSelect && selectedSlug) {
+    const optionExists = Array.from(packageSelect.options).some(
+      (opt) => opt.value === selectedSlug,
+    );
+    if (optionExists) {
+      packageSelect.value = selectedSlug;
+    }
+  }
+
+  updateSummary();
+
+  packageSelect?.addEventListener("change", updateSummary);
+  paxInput?.addEventListener("input", updateSummary);
+
+  bookingForm?.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const titleOnly =
+      packageSelect?.options[packageSelect.selectedIndex]?.text.split(
+        " (",
+      )[0] || "";
+    alert(
+      `Pemesanan untuk "${titleOnly}" berhasil dikirim! Tim Muncak akan segera menghubungi kamu.`,
+    );
+    bookingForm.reset();
+    updateSummary();
+  });
+</script>

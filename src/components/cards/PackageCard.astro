@@ -1,5 +1,6 @@
 ---
 interface Props {
+  slug?: string;
   title: string;
   image: string;
   description: string;
@@ -9,6 +10,7 @@ interface Props {
 }
 
 const {
+  slug,
   title,
   image,
   description,
@@ -16,6 +18,8 @@ const {
   priceAfter,
   duration = "2 Hari 1 Malam",
 } = Astro.props;
+
+const bookingUrl = slug ? `/booking?package=${slug}` : "/booking";
 ---
 
 <div class="product-col">
@@ -48,7 +52,7 @@ const {
       <span class="price-after">{priceAfter}</span>
     </div>
 
-    <a href="#" class="btn-primary">
+    <a href={bookingUrl} class="btn-primary">
       Pesan
     </a>
   </div>
