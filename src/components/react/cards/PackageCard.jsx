@@ -7,13 +7,17 @@ export default function PackageCard({
   priceAfter,
   duration = "2 Hari 1 Malam",
 }) {
-  const bookingUrl = slug ? `/booking?package=${slug}` : "/booking";
+  const detailUrl = slug ? `/tours/${slug}` : "/tours";
 
   return (
     <div className="product-col">
-      <img className="product-image" src={image} alt={title} />
+      <a href={detailUrl}>
+        <img className="product-image" src={image} alt={title} />
+      </a>
 
-      <h3 className="product-title">{title}</h3>
+      <h3 className="product-title">
+        <a href={detailUrl}>{title}</a>
+      </h3>
 
       <div className="badge-row">
         <span className="badge-primary">
@@ -40,7 +44,7 @@ export default function PackageCard({
           <span className="price-after">{priceAfter}</span>
         </div>
 
-        <a href={bookingUrl} className="btn-primary">
+        <a href={detailUrl} className="btn-primary">
           Pesan
         </a>
       </div>

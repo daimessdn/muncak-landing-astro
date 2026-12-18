@@ -677,6 +677,11 @@ ARTICLE PAGE
   align-items: center;
 }
 
+.authors img {
+  pointer-events: none;
+  user-select: none;
+}
+
 .author-group {
   display: flex;
   flex-direction: column;
@@ -833,6 +838,77 @@ BOOKING SECTION
 }
 
 #booking .summary-total-price {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--primary);
+}
+
+/*
+TOUR DETAILS & BOOKING SECTION
+*/
+#tour-detail .tour-detail-image {
+  width: 100%;
+  max-height: 28rem;
+  object-fit: cover;
+  border-radius: 0.5rem;
+  box-shadow: var(--shadow-1);
+}
+
+#tour-detail .tour-detail-list {
+  margin: 0;
+  padding-left: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  line-height: 1.5rem;
+}
+
+#tour-detail .tour-itinerary-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+#tour-detail .tour-itinerary-item {
+  background-color: var(--white);
+  box-shadow: var(--shadow-1);
+  border-radius: 0.5rem;
+  padding: 1rem 1.25rem;
+}
+
+#tour-detail .tour-booking-card {
+  background-color: var(--white);
+  box-shadow: var(--shadow-1);
+  border-radius: 0.5rem;
+  padding: 1.5rem;
+}
+
+#tour-detail .form-group {
+  margin-bottom: 1.25rem;
+}
+
+#tour-detail textarea.form-control {
+  resize: vertical;
+  min-height: 5.5rem;
+}
+
+#tour-detail .tour-phone-group {
+  width: 100%;
+}
+
+#tour-detail .tour-phone-group input.form-control {
+  width: 100%;
+}
+
+#tour-detail .tour-summary-total {
+  border-top: 1px solid var(--outline-2);
+  padding-top: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+#tour-detail .tour-total-price {
   font-size: 1.5rem;
   font-weight: 700;
   color: var(--primary);

@@ -1,0 +1,36 @@
+---
+import ReactPageLayout from "../../layouts/ReactPageLayout.astro";
+import Header from "../../components/react/Header.jsx";
+import Breadcrumbs from "../../components/react/Breadcrumbs.jsx";
+import TourDetailContent from "../../components/react/tours/TourDetailContent.jsx";
+import Footer from "../../components/react/Footer.jsx";
+import { packages } from "../../data/packages.js";
+
+export function getStaticPaths() {
+  return packages.map((pkg) => ({
+    params: { slug: pkg.slug },
+    props: { pkg },
+  }));
+}
+
+const { pkg } = Astro.props;
+---
+
+<ReactPageLayout title={`${pkg.title} - Muncak`}>
+  <Header client:load />
+
+  <main class="main-with-breadcrumb">
+    <Breadcrumbs
+      items={[
+        { label: "Paket Wisata", href: "/tours" },
+        { label: pkg.title, href: `/tours/${pkg.slug}` },
+      ]}
+    />
+
+    <div class="container">
+      <TourDetailContent client:load pkg={pkg} />
+    </div>
+  </main>
+
+  <Footer />
+</ReactPageLayout>
