@@ -1,0 +1,29 @@
+---
+import BaseLayout from "../layouts/Layout.astro";
+import Navbar from "../components/Navbar.astro";
+import Breadcrumbs from "../components/Breadcrumbs.astro";
+import ContactForm from "../components/contact/ContactForm.astro";
+---
+
+<BaseLayout title="Hubungi Kami - Muncak">
+  <header>
+    <Navbar />
+  </header>
+
+  <main class="main-with-breadcrumb">
+    <Breadcrumbs items={[{ label: "Hubungi Kami", href: "/contact" }]} />
+
+    <div class="container">
+      <section id="contact">
+        <h2 class="mb-1">Hubungi Kami</h2>
+
+        <p class="mb-2">
+          Punya pertanyaan seputar paket wisata atau ingin konsultasi jadwal
+          liburan ke Puncak? Kirim pesan melalui formulir di bawah ini.
+        </p>
+
+        <ContactForm />
+      </section>
+    </div>
+  </main>
+</BaseLayout>

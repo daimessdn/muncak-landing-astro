@@ -1,0 +1,100 @@
+<div class="row">
+  <div class="col">
+    <form action="#" id="contactForm">
+      <div class="form-group">
+        <label for="fullName">Nama Lengkap</label>
+        <input
+          type="text"
+          class="form-control"
+          id="fullName"
+          name="fullName"
+          placeholder="Masukkan nama lengkap kamu"
+          required
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="email">Alamat Email</label>
+        <input
+          type="email"
+          class="form-control"
+          id="email"
+          name="email"
+          placeholder="contoh@email.com"
+          required
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="phone">Nomor WhatsApp / Telepon</label>
+        <div class="form-input-group contact-phone-group">
+          <span class="label-group-start">+62</span>
+          <input
+            type="tel"
+            class="form-control"
+            id="phone"
+            name="phone"
+            placeholder="81234567890"
+            required
+          />
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="topic">Topik Pertanyaan</label>
+        <select class="form-control" name="topic" id="topic">
+          <option value="package">Pertanyaan Paket Wisata</option>
+          <option value="custom">Request Custom Trip / Study Tour</option>
+          <option value="booking">Kendala Pemesanan</option>
+          <option value="other">Lainnya</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="message">Pesan</label>
+        <textarea
+          class="form-control"
+          id="message"
+          name="message"
+          rows="5"
+          placeholder="Tulis detail kebutuhan liburan atau pertanyaan kamu..."
+          required
+        ></textarea>
+      </div>
+
+      <div class="button-group">
+        <button type="submit" class="btn-primary">
+          Kirim Pesan
+        </button>
+        <button type="reset" class="btn-outline-primary">
+          Reset
+        </button>
+      </div>
+    </form>
+  </div>
+
+  <div class="col-a-third">
+    <div class="contact-info-card">
+      <h3 class="mb-1">Informasi Kontak</h3>
+      <p class="mb-1-half">
+        Tim layanan pelanggan Muncak siap membantu rencana liburan kamu setiap
+        hari pukul 08.00 – 21.00 WIB.
+      </p>
+
+      <div class="contact-info-item mb-1">
+        <p class="bold">Telepon / WhatsApp</p>
+        <p>+62 812 3456 7890</p>
+      </div>
+
+      <div class="contact-info-item mb-1">
+        <p class="bold">Email</p>
+        <p>customer@muncakgunung.co.id</p>
+      </div>
+
+      <div class="contact-info-item">
+        <p class="bold">Kantor Operasional</p>
+        <p>Jl. Raya Puncak Gadog No. 88, Ciawi, Kab. Bogor, Jawa Barat</p>
+      </div>
+    </div>
+  </div>
+</div>
