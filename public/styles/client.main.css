@@ -375,6 +375,7 @@ header nav {
 
 header nav .container {
   flex-direction: row !important;
+  justify-content: space-between;
   align-items: center;
 }
 

@@ -1,17 +1,17 @@
 ---
-import Layout from "../layouts/Layout.astro";
-import Navbar from "../components/Navbar.astro";
-import Hero from "../components/Hero.astro";
-import PackagesSection from "../components/sections/PackagesSection.astro";
-import AboutSection from "../components/sections/AboutSection.astro";
-import TestimonialSection from "../components/sections/TestimonialSection.astro";
+import ReactPageLayout from "../layouts/ReactPageLayout.astro";
+import Header from "../components/react/Header.jsx";
+import Hero from "../components/react/home/Hero.jsx";
+import PackagesSection from "../components/react/home/PackageSection.jsx";
+import AboutSection from "../components/react/home/AboutSection.jsx";
+import TestimonialSection from "../components/react/home/TestimonialSection.jsx";
+import Footer from "../components/react/Footer.jsx";
 ---
 
-<Layout title="Muncak - Paket Wisata Puncak">
-  <header>
-    <Navbar />
+<ReactPageLayout title="Muncak - Paket Wisata Puncak">
+  <Header client:load>
     <Hero />
-  </header>
+  </Header>
 
   <main>
     <div class="container">
@@ -20,4 +20,6 @@ import TestimonialSection from "../components/sections/TestimonialSection.astro"
       <TestimonialSection />
     </div>
   </main>
-</Layout>
+
+  <Footer />
+</ReactPageLayout>
