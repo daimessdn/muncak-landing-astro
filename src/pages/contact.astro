@@ -1,14 +1,13 @@
 ---
-import BaseLayout from "../layouts/Layout.astro";
-import Navbar from "../components/Navbar.astro";
-import Breadcrumbs from "../components/Breadcrumbs.astro";
-import ContactForm from "../components/contact/ContactForm.astro";
+import ReactPageLayout from "../layouts/ReactPageLayout.astro";
+import Header from "../components/react/Header.jsx";
+import Breadcrumbs from "../components/react/Breadcrumbs.jsx";
+import ContactForm from "../components/react/contact/ContactForm.jsx";
+import Footer from "../components/react/Footer.jsx";
 ---
 
-<BaseLayout title="Hubungi Kami - Muncak">
-  <header>
-    <Navbar />
-  </header>
+<ReactPageLayout title="Hubungi Kami - Muncak">
+  <Header client:load />
 
   <main class="main-with-breadcrumb">
     <Breadcrumbs items={[{ label: "Hubungi Kami", href: "/contact" }]} />
@@ -22,8 +21,10 @@ import ContactForm from "../components/contact/ContactForm.astro";
           liburan ke Puncak? Kirim pesan melalui formulir di bawah ini.
         </p>
 
-        <ContactForm />
+        <ContactForm client:load />
       </section>
     </div>
   </main>
-</BaseLayout>
+
+  <Footer />
+</ReactPageLayout>
