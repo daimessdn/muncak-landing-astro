@@ -1,16 +1,13 @@
 ---
-import BaseLayout from "../layouts/Layout.astro";
-import Navbar from "../components/Navbar.astro";
-import Breadcrumbs from "../components/Breadcrumbs.astro";
-import TourFilter from "../components/tours/TourFilter.astro";
-import PackageCard from "../components/cards/PackageCard.astro";
-import { packages } from "../data/packages.js";
+import ReactPageLayout from "../layouts/ReactPageLayout.astro";
+import Header from "../components/react/Header.jsx";
+import Breadcrumbs from "../components/react/Breadcrumbs.jsx";
+import ToursCatalog from "../components/react/tours/ToursCatalog.jsx";
+import Footer from "../components/react/Footer.jsx";
 ---
 
-<BaseLayout title="Paket Wisata - Muncak">
-  <header>
-    <Navbar />
-  </header>
+<ReactPageLayout title="Paket Wisata - Muncak">
+  <Header client:load />
 
   <main class="main-with-breadcrumb">
     <Breadcrumbs items={[{ label: "Paket Wisata", href: "/tours" }]} />
@@ -21,20 +18,10 @@ import { packages } from "../data/packages.js";
 
         <p class="mb-2">Pilih paket wisata ke Puncak sesuai kebutuhan kamu.</p>
 
-        <div class="row">
-          <div class="col-a-third">
-            <TourFilter />
-          </div>
-
-          <div class="col">
-            <div id="product-row">
-              {packages.map((pkg) => (
-                <PackageCard {...pkg} />
-              ))}
-            </div>
-          </div>
-        </div>
+        <ToursCatalog client:load />
       </section>
     </div>
   </main>
-</BaseLayout>
+
+  <Footer />
+</ReactPageLayout>

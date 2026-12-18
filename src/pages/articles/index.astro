@@ -1,17 +1,14 @@
 ---
-import BaseLayout from "../../layouts/Layout.astro";
-import Navbar from "../../components/Navbar.astro";
-import Breadcrumbs from "../../components/Breadcrumbs.astro";
-import FeaturedArticles from "../../components/articles/FeaturedArticles.astro";
-import ArticleCard from "../../components/cards/ArticleCard.astro";
-import ArticleFilter from "../../components/articles/ArticleFilter.astro";
-import { articlesList } from "../../data/articles.js";
+import ReactPageLayout from "../../layouts/ReactPageLayout.astro";
+import Header from "../../components/react/Header.jsx";
+import Breadcrumbs from "../../components/react/Breadcrumbs.jsx";
+import FeaturedArticles from "../../components/react/articles/FeaturedArticles.jsx";
+import ArticlesCatalog from "../../components/react/articles/ArticlesCatalog.jsx";
+import Footer from "../../components/react/Footer.jsx";
 ---
 
-<BaseLayout title="Artikel - Muncak">
-  <header>
-    <Navbar />
-  </header>
+<ReactPageLayout title="Artikel - Muncak">
+  <Header client:load />
 
   <main class="main-with-breadcrumb">
     <Breadcrumbs items={[{ label: "Artikel", href: "/articles" }]} />
@@ -22,20 +19,10 @@ import { articlesList } from "../../data/articles.js";
       <section id="articles">
         <h3 class="mb-1">Lihat Artikel Lainnya</h3>
 
-        <div class="row">
-          <div class="col">
-            <div id="articles-list">
-              {articlesList.map((article) => (
-                <ArticleCard {...article} />
-              ))}
-            </div>
-          </div>
-
-          <div class="col-a-third">
-            <ArticleFilter />
-          </div>
-        </div>
+        <ArticlesCatalog client:load />
       </section>
     </div>
   </main>
-</BaseLayout>
+
+  <Footer />
+</ReactPageLayout>

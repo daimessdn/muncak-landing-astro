@@ -1,0 +1,32 @@
+---
+import ReactPageLayout from "../../layouts/ReactPageLayout.astro";
+import Header from "../../components/react/Header.jsx";
+import ArticleHeader from "../../components/react/articles/ArticleHeader.jsx";
+import ArticleDetailBody from "../../components/react/articles/ArticleDetailBody.jsx";
+import Footer from "../../components/react/Footer.jsx";
+import { allArticles } from "../../data/articles.js";
+
+export function getStaticPaths() {
+  return allArticles.map((article) => ({
+    params: { slug: article.slug },
+    props: { article },
+  }));
+}
+
+const { article } = Astro.props;
+---
+
+<ReactPageLayout title={`${article.title} - Muncak`}>
+  <Header client:load />
+
+  <ArticleHeader
+    title={article.title}
+    author={article.author}
+    date={article.date}
+    slug={article.slug}
+  />
+
+  <ArticleDetailBody paragraphs={article.paragraphs} />
+
+  <Footer />
+</ReactPageLayout>

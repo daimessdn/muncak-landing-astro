@@ -9,6 +9,8 @@ export const packages = [
     priceAfter: "Rp870.000/pax",
     priceNumber: 870000,
     duration: "2 Hari 1 Malam",
+    isDiscount: true,
+    tourType: "openTrip",
   },
   {
     slug: "promo-88-4h3m",
@@ -20,6 +22,8 @@ export const packages = [
     priceAfter: "Rp830.000/pax",
     priceNumber: 830000,
     duration: "2 Hari 1 Malam",
+    isDiscount: true,
+    tourType: "privateTrip",
   },
   {
     slug: "study-tour-puncak",
@@ -31,5 +35,7 @@ export const packages = [
     priceAfter: "Rp250.000/pax",
     priceNumber: 250000,
     duration: "2 Hari 1 Malam",
+    isDiscount: true,
+    tourType: "studyTour",
   },
 ];
