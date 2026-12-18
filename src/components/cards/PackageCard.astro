@@ -1,0 +1,55 @@
+---
+interface Props {
+  title: string;
+  image: string;
+  description: string;
+  priceBefore: string;
+  priceAfter: string;
+  duration?: string;
+}
+
+const {
+  title,
+  image,
+  description,
+  priceBefore,
+  priceAfter,
+  duration = "2 Hari 1 Malam",
+} = Astro.props;
+---
+
+<div class="product-col">
+  <img class="product-image" src={image} alt={title} />
+
+  <h3 class="product-title">{title}</h3>
+
+  <div class="badge-row">
+    <span class="badge-primary">
+      <img src="/assets/svg/bed.svg" alt="Penginapan" />
+      Termasuk Penginapan
+    </span>
+
+    <span class="badge-primary">
+      <img src="/assets/svg/duration.svg" alt="Durasi Wisata" />
+      {duration}
+    </span>
+
+    <span class="badge-primary">
+      <img src="/assets/svg/discount.svg" alt="Diskon" />
+      Lagi Diskon
+    </span>
+  </div>
+
+  <p class="product-body">{description}</p>
+
+  <div class="price-row">
+    <div class="price-col">
+      <span class="price-before">{priceBefore}</span>
+      <span class="price-after">{priceAfter}</span>
+    </div>
+
+    <a href="#" class="btn-primary">
+      Pesan
+    </a>
+  </div>
+</div>

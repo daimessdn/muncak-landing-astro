@@ -1,0 +1,34 @@
+---
+interface Props {
+  title: string;
+  author: string;
+  date: string;
+  href?: string;
+}
+
+const { title, author, date, href = "/articles/detail" } = Astro.props;
+---
+
+<section id="article-head" class="mb-3">
+  <div class="overlay">
+    <div class="container">
+      <aside class="breadcrumbs">
+        <a href="/">Beranda</a>
+        <img src="/assets/svg/breadcrumb-next.svg" alt="Breadcrumb Next" />
+        <a href="/articles">Artikel</a>
+        <img src="/assets/svg/breadcrumb-next.svg" alt="Breadcrumb Next" />
+        <a href={href}>{title}</a>
+      </aside>
+
+      <div>
+        <h1 class="mb-2">{title}</h1>
+
+        <p>
+          <span>{author}</span>
+          &bull;
+          <span>{date}</span>
+        </p>
+      </div>
+    </div>
+  </div>
+</section>

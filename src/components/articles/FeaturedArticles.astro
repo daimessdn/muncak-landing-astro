@@ -1,0 +1,56 @@
+---
+import { featuredArticles } from "../../data/articles.js";
+
+const { main, secondary } = featuredArticles;
+---
+
+<section id="featured-articles">
+  <h2 class="mb-1">Artikel</h2>
+
+  <p class="mb-2">
+    Banyak hal yang bisa kamu ketahui tentang puncak, promosi, serta tips pergi
+    ke Puncak.
+  </p>
+
+  <div class="article-container-1 mb-2">
+    <div class="article-main">
+      <img
+        class="article-main-image"
+        src={main.image}
+        alt={`${main.title} - Artikel Muncak`}
+      />
+
+      <div class="overlay">
+        <h2 class="article-title">
+          <a href={main.href}>{main.title}</a>
+        </h2>
+
+        <div class="authors">
+          <img src={main.authorAvatar} alt={`Artikel oleh ${main.author}`} />
+
+          <div class="author-group">
+            <span class="author-name">{main.author}</span>
+            <span class="article-date">{main.date}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    {secondary.map((item) => (
+      <div class={item.className}>
+        <h2 class="article-title">
+          <a href={item.href}>{item.title}</a>
+        </h2>
+
+        <div class="authors">
+          <img src={item.authorAvatar} alt={`Artikel oleh ${item.author}`} />
+
+          <div class="author-group">
+            <span class="author-name">{item.author}</span>
+            <span class="article-date">{item.date}</span>
+          </div>
+        </div>
+      </div>
+    ))}
+  </div>
+</section>

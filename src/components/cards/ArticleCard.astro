@@ -1,0 +1,49 @@
+---
+interface Props {
+  title: string;
+  excerpt: string;
+  image: string;
+  author: string;
+  authorAvatar: string;
+  date: string;
+  href?: string;
+}
+
+const {
+  title,
+  excerpt,
+  image,
+  author,
+  authorAvatar,
+  date,
+  href = "/articles/detail",
+} = Astro.props;
+---
+
+<div class="article-item">
+  <img src={image} alt={title} class="article-image" />
+
+  <div class="article-col">
+    <div class="article-text">
+      <h3>
+        <a href={href}>{title}</a>
+      </h3>
+      <p>{excerpt}</p>
+    </div>
+
+    <div class="article-author">
+      <div class="authors">
+        <img src={authorAvatar} alt={`Artikel oleh ${author}`} />
+
+        <div class="author-group">
+          <span class="author-name">{author}</span>
+          <span class="article-date">{date}</span>
+        </div>
+      </div>
+
+      <a href={href} class="btn-primary">
+        Baca Artikel
+      </a>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,40 @@
+---
+import BaseLayout from "../layouts/Layout.astro";
+import Navbar from "../components/Navbar.astro";
+import Breadcrumbs from "../components/Breadcrumbs.astro";
+import TourFilter from "../components/tours/TourFilter.astro";
+import PackageCard from "../components/cards/PackageCard.astro";
+import { packages } from "../data/packages.js";
+---
+
+<BaseLayout title="Paket Wisata - Muncak">
+  <header>
+    <Navbar />
+  </header>
+
+  <main class="main-with-breadcrumb">
+    <Breadcrumbs items={[{ label: "Paket Wisata", href: "/tours" }]} />
+
+    <div class="container">
+      <section id="products">
+        <h2 class="mb-1">Paket Wisata</h2>
+
+        <p class="mb-2">Pilih paket wisata ke Puncak sesuai kebutuhan kamu.</p>
+
+        <div class="row">
+          <div class="col-a-third">
+            <TourFilter />
+          </div>
+
+          <div class="col">
+            <div id="product-row">
+              {packages.map((pkg) => (
+                <PackageCard {...pkg} />
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+</BaseLayout>

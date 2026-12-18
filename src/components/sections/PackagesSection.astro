@@ -1,0 +1,51 @@
+---
+import PackageCard from "../cards/PackageCard.astro";
+
+const packages = [
+  {
+    title: "Paket Wisata Puncak 2H1M",
+    image: "/assets/img/travel1.webp",
+    description:
+      "Akhir bulan liburan nyaman. Dapatkan penawaran spesial akhir bulan liburan ke puncak dengan harga terjangkau.",
+    priceBefore: "Rp1.450.000/pax",
+    priceAfter: "Rp870.000/pax",
+  },
+  {
+    title: "Promo 8.8 Paket Puncak 4H3M",
+    image: "/assets/img/travel2.webp",
+    description:
+      "Awali kegiatan awal bulan Agustus kamu dengan liburan ke puncak. Gunakan promo berikut.",
+    priceBefore: "Rp990.000/pax",
+    priceAfter: "Rp830.000/pax",
+  },
+  {
+    title: "Paket Study Tour ke Puncak",
+    image: "/assets/img/travel3.webp",
+    description:
+      "Penawaran khusus untuk paket wisata untuk study tour ke Puncak. Cocok untuk semua belajar dan liburan bersamaan.",
+    priceBefore: "Rp500.000/pax",
+    priceAfter: "Rp250.000/pax",
+  },
+];
+---
+
+<section id="recommended">
+  <h2 class="mb-1">Pilih Paket Liburan Kamu</h2>
+
+  <p class="mb-3">
+    Ada banyak paket liburan yang bisa kamu pilih buat liburan ke Puncak.
+    Tinggal pilih dan pesan paketnya, langsung jalan.
+  </p>
+
+  <div id="product-row">
+    {packages.map((pkg) => (
+      <PackageCard {...pkg} />
+    ))}
+  </div>
+
+  <div class="col-center">
+    <a href="/tours" class="btn-outline-primary rounded-full">
+      Pilih Paket Lainnya
+    </a>
+  </div>
+</section>

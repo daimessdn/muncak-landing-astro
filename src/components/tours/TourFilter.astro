@@ -1,0 +1,83 @@
+<form action="#">
+  <div class="form-group">
+    <label for="sort">Urutkan berdasarkan</label>
+    <select class="form-control" name="sort" id="sort">
+      <option value="lowPrice">Harga Terendah</option>
+      <option value="highPrice">Harga Tertinggi</option>
+    </select>
+  </div>
+
+  <div class="form-group">
+    <label for="discountOnly">
+      <input
+        class="form-control"
+        type="checkbox"
+        name="discountOnly"
+        id="discountOnly"
+      />
+      Sedang diskon
+    </label>
+  </div>
+
+  <div class="form-group">
+    <label>Jenis paket wisata</label>
+
+    <label for="openTrip">
+      <input
+        type="radio"
+        name="tourType"
+        id="openTrip"
+        class="form-control"
+        value="openTrip"
+      />
+      Open Trip
+    </label>
+
+    <label for="privateTrip">
+      <input
+        type="radio"
+        name="tourType"
+        id="privateTrip"
+        class="form-control"
+        value="privateTrip"
+      />
+      Private Trip
+    </label>
+
+    <label for="studyTour">
+      <input
+        type="radio"
+        name="tourType"
+        id="studyTour"
+        class="form-control"
+        value="studyTour"
+      />
+      Study Tour
+    </label>
+  </div>
+
+  <div class="form-group">
+    <label for="minPrice">Harga minimum</label>
+    <div class="form-input-group">
+      <span class="label-group-start">Rp</span>
+      <input type="number" class="form-control" id="minPrice" name="minPrice" />
+    </div>
+  </div>
+
+  <div class="form-group">
+    <label for="maxPrice">Harga maksimum</label>
+    <div class="form-input-group">
+      <span class="label-group-start">Rp</span>
+      <input type="number" class="form-control" id="maxPrice" name="maxPrice" />
+    </div>
+  </div>
+
+  <div class="button-group">
+    <button type="submit" class="btn-primary">
+      Terapkan
+    </button>
+    <button type="reset" class="btn-outline-primary">
+      Reset Filter
+    </button>
+  </div>
+</form>

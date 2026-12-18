@@ -1,0 +1,42 @@
+---
+import BaseLayout from "../../layouts/Layout.astro";
+import Navbar from "../../components/Navbar.astro";
+import ArticleHeader from "../../components/articles/ArticleHeader.astro";
+
+const article = {
+  title:
+    "Wisata di Puncak yang Bisa Jadi Tempat Belajar, Cocok untuk Study Tour",
+  author: "Admin Muncak",
+  date: "20 Juli 2024",
+  href: "/articles/detail",
+  paragraphs: [
+    "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nunc cursus eu ex nec volutpat. Aliquam consequat pulvinar elit ut maximus. Mauris luctus quam ut faucibus maximus. Proin sed dolor id augue ultricies viverra non eu augue. Pellentesque finibus libero leo, vitae cursus mauris consectetur quis. Mauris semper molestie justo, eu blandit metus rutrum ac. Aliquam pretium at est sit amet dapibus. Vestibulum rhoncus eu leo dignissim hendrerit. Proin hendrerit, mi nec dictum varius, elit lacus auctor nisi, ut consectetur nulla mi a nisi. Quisque sed est quis libero hendrerit sodales quis sed est. Nunc ultrices felis a faucibus ullamcorper.",
+    "Ut dui sapien, elementum nec libero luctus, vestibulum auctor augue. Quisque efficitur, neque sed rhoncus tempus, odio velit rutrum mauris, in vestibulum urna libero nec erat. Class aptent taciti sociosqu ad litora torquent per conubia nostra, per inceptos himenaeos. Donec fermentum elit erat, id semper dolor viverra at. Curabitur in iaculis mi. Donec finibus libero ex, quis vulputate velit molestie id. Fusce vel lorem neque. Sed vestibulum ut purus et varius. Maecenas neque neque, venenatis eget arcu a, placerat efficitur leo. Curabitur nec consequat dolor. Etiam vitae ligula tristique, facilisis mi et, laoreet nibh. Morbi ac pharetra tellus. Praesent pellentesque odio augue, feugiat vehicula dolor efficitur sed. Pellentesque nec ligula tristique, mattis nunc at, lobortis orci.",
+    "Ut dui sapien, elementum nec libero luctus, vestibulum auctor augue. Quisque efficitur, neque sed rhoncus tempus, odio velit rutrum mauris, in vestibulum urna libero nec erat. Class aptent taciti sociosqu ad litora torquent per conubia nostra, per inceptos himenaeos. Donec fermentum elit erat, id semper dolor viverra at. Curabitur in iaculis mi. Donec finibus libero ex, quis vulputate velit molestie id. Fusce vel lorem neque. Sed vestibulum ut purus et varius. Maecenas neque neque, venenatis eget arcu a, placerat efficitur leo. Curabitur nec consequat dolor. Etiam vitae ligula tristique, facilisis mi et, laoreet nibh. Morbi ac pharetra tellus. Praesent pellentesque odio augue, feugiat vehicula dolor efficitur sed. Pellentesque nec ligula tristique, mattis nunc at, lobortis orci.",
+    "Ut dui sapien, elementum nec libero luctus, vestibulum auctor augue. Quisque efficitur, neque sed rhoncus tempus, odio velit rutrum mauris, in vestibulum urna libero nec erat. Class aptent taciti sociosqu ad litora torquent per conubia nostra, per inceptos himenaeos. Donec fermentum elit erat, id semper dolor viverra at. Curabitur in iaculis mi. Donec finibus libero ex, quis vulputate velit molestie id. Fusce vel lorem neque. Sed vestibulum ut purus et varius. Maecenas neque neque, venenatis eget arcu a, placerat efficitur leo. Curabitur nec consequat dolor. Etiam vitae ligula tristique, facilisis mi et, laoreet nibh. Morbi ac pharetra tellus. Praesent pellentesque odio augue, feugiat vehicula dolor efficitur sed. Pellentesque nec ligula tristique, mattis nunc at, lobortis orci.",
+  ],
+};
+---
+
+<BaseLayout title={`${article.title} - Muncak`}>
+  <header>
+    <Navbar />
+  </header>
+
+  <ArticleHeader
+    title={article.title}
+    author={article.author}
+    date={article.date}
+    href={article.href}
+  />
+
+  <main class="main-with-breadcrumb">
+    <div class="container">
+      <section id="article-body">
+        {article.paragraphs.map((text) => (
+          <p class="mb-2">{text}</p>
+        ))}
+      </section>
+    </div>
+  </main>
+</BaseLayout>

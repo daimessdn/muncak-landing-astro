@@ -1,0 +1,41 @@
+---
+import BaseLayout from "../../layouts/Layout.astro";
+import Navbar from "../../components/Navbar.astro";
+import Breadcrumbs from "../../components/Breadcrumbs.astro";
+import FeaturedArticles from "../../components/articles/FeaturedArticles.astro";
+import ArticleCard from "../../components/cards/ArticleCard.astro";
+import ArticleFilter from "../../components/articles/ArticleFilter.astro";
+import { articlesList } from "../../data/articles.js";
+---
+
+<BaseLayout title="Artikel - Muncak">
+  <header>
+    <Navbar />
+  </header>
+
+  <main class="main-with-breadcrumb">
+    <Breadcrumbs items={[{ label: "Artikel", href: "/articles" }]} />
+
+    <div class="container">
+      <FeaturedArticles />
+
+      <section id="articles">
+        <h3 class="mb-1">Lihat Artikel Lainnya</h3>
+
+        <div class="row">
+          <div class="col">
+            <div id="articles-list">
+              {articlesList.map((article) => (
+                <ArticleCard {...article} />
+              ))}
+            </div>
+          </div>
+
+          <div class="col-a-third">
+            <ArticleFilter />
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+</BaseLayout>
