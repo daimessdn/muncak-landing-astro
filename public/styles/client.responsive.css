@@ -29,6 +29,17 @@
     font-size: 1.2rem;
     line-height: 1.75rem;
   }
+
+  /* CONTACT & TOUR DETAILS / BOOKING (TABLET) */
+  #contact .col-a-third,
+  #tour-detail .col-a-third,
+  #booking .col-a-third {
+    flex: 0.45;
+  }
+
+  #tour-detail .tour-detail-image {
+    max-height: 22rem;
+  }
 }
 
 @media screen and (max-width: 767.99px) {
@@ -140,5 +151,49 @@
     font-size: 3rem;
     line-height: 4rem;
     margin-bottom: 2rem;
+  }
+
+  /* CONTACT PAGE */
+  #contact .col-a-third {
+    width: 100%;
+    margin-top: 1rem;
+  }
+
+  #contact .contact-info-card {
+    padding: 1.25rem;
+  }
+
+  #contact .button-group {
+    flex-wrap: wrap;
+  }
+
+  /* TOUR DETAILS & BOOKING PAGE */
+  #tour-detail .tour-detail-image {
+    max-height: 16rem;
+  }
+
+  #tour-detail .col-a-third,
+  #booking .col-a-third {
+    width: 100%;
+    margin-top: 1rem;
+  }
+
+  #tour-detail .tour-booking-card,
+  #booking .booking-summary-card {
+    padding: 1.25rem;
+  }
+
+  #tour-detail .tour-itinerary-item {
+    padding: 1rem;
+  }
+
+  #tour-detail .button-group,
+  #booking .button-group {
+    flex-wrap: wrap;
+  }
+
+  #tour-detail .tour-total-price,
+  #booking .summary-total-price {
+    font-size: 1.25rem;
   }
 }
